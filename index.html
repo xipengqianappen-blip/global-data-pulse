@@ -35,7 +35,6 @@ body:active { cursor: grabbing; }
 
 canvas { display: block; }
 
-/* ─── Loading Screen ─── */
 #loader {
   position: fixed; inset: 0; z-index: 9999;
   background: var(--bg-deep);
@@ -67,8 +66,21 @@ canvas { display: block; }
   color: var(--text-dim);
   letter-spacing: .15em;
 }
+.loader-progress {
+  margin-top: 1rem;
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  transition: width 0.3s ease;
+}
 
-/* ─── Header ─── */
 #header {
   position: fixed; top: 0; left: 0; right: 0;
   z-index: 100;
@@ -88,7 +100,6 @@ canvas { display: block; }
 }
 .logo span { color: var(--text-dim); font-weight: 400; }
 
-/* ─── Stats Bar ─── */
 .stats-bar {
   display: flex; gap: 1.8rem;
 }
@@ -109,7 +120,6 @@ canvas { display: block; }
   margin-top: .15rem;
 }
 
-/* ─── Filter Panel ─── */
 #filters {
   position: fixed; left: 2rem; top: 50%; z-index: 100;
   transform: translateY(-50%);
@@ -148,7 +158,6 @@ canvas { display: block; }
   vertical-align: middle;
 }
 
-/* ─── Tooltip ─── */
 #tooltip {
   position: fixed; z-index: 200;
   pointer-events: none;
@@ -202,7 +211,6 @@ canvas { display: block; }
   transition: width .4s ease;
 }
 
-/* ─── Legend ─── */
 #legend {
   position: fixed; right: 2rem; bottom: 2rem; z-index: 100;
   background: var(--glass-bg);
@@ -229,7 +237,6 @@ canvas { display: block; }
   border-radius: 3px;
 }
 
-/* ─── Bottom Info ─── */
 #bottom-info {
   position: fixed; bottom: 1.5rem; left: 50%;
   transform: translateX(-50%);
@@ -241,7 +248,178 @@ canvas { display: block; }
   opacity: .6;
 }
 
-/* ─── Responsive ─── */
+#dashboard {
+  position: fixed; right: 2rem; top: 5rem; z-index: 100;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  width: 280px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.dashboard-title {
+  font-family: var(--font-display);
+  font-size: .75rem;
+  letter-spacing: .15em;
+  color: var(--accent-cyan);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.dashboard-section {
+  margin-bottom: 1.2rem;
+}
+.dashboard-section:last-child {
+  margin-bottom: 0;
+}
+.section-label {
+  font-size: .65rem;
+  color: var(--text-dim);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.ring-chart {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ring-svg {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+.ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.08);
+  stroke-width: 8;
+}
+.ring-segment {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.8s ease;
+}
+.ring-legend {
+  flex: 1;
+}
+.ring-legend-item {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .65rem;
+  color: var(--text-dim);
+  margin-bottom: .3rem;
+}
+.ring-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.ring-legend-value {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-left: auto;
+}
+
+.top10-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+.top10-item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .5rem;
+  margin-bottom: .25rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.top10-item:hover {
+  background: rgba(0,240,255,0.1);
+  transform: translateX(3px);
+}
+.top10-rank {
+  font-family: var(--font-display);
+  font-size: .7rem;
+  color: var(--text-dim);
+  width: 18px;
+}
+.top10-bar-container {
+  flex: 1;
+  height: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.top10-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+.top10-name {
+  font-size: .7rem;
+  color: var(--text-primary);
+  width: 50px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#time-control {
+  position: fixed; left: 50%; bottom: 3rem;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  padding: .8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.time-label {
+  font-family: var(--font-display);
+  font-size: .8rem;
+  color: var(--accent-cyan);
+  min-width: 60px;
+}
+.time-slider {
+  width: 200px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  outline: none;
+}
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,240,255,0.5);
+}
+.time-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-dim);
+  padding: .3rem .6rem;
+  border-radius: 4px;
+  font-size: .65rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.time-btn:hover, .time-btn.active {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
 @media (max-width: 768px) {
   #filters { left: .8rem; gap: .4rem; }
   .filter-btn { padding: .4rem .7rem; font-size: .65rem; }
@@ -249,19 +427,23 @@ canvas { display: block; }
   .stats-bar { gap: .8rem; }
   #header { padding: .8rem 1rem; }
   #bottom-info { font-size: .6rem; bottom: .8rem; }
+  #dashboard { right: .8rem; width: 220px; padding: .8rem 1rem; }
+  #time-control { padding: .6rem 1rem; }
+  .time-slider { width: 120px; }
 }
 </style>
 </head>
 <body>
 
-<!-- Loading Screen -->
 <div id="loader">
   <h1>GLOBAL DATA PULSE</h1>
   <div class="loader-ring"></div>
-  <p class="loader-sub">正在构建三维地球...</p>
+  <p class="loader-sub">正在加载地球纹理...</p>
+  <div class="loader-progress">
+    <div class="loader-progress-bar" id="load-progress"></div>
+  </div>
 </div>
 
-<!-- Header -->
 <div id="header">
   <div class="logo">GLOBAL DATA <span>PULSE</span></div>
   <div class="stats-bar">
@@ -280,7 +462,6 @@ canvas { display: block; }
   </div>
 </div>
 
-<!-- Filters -->
 <div id="filters">
   <button class="filter-btn active" data-filter="all">
     <span class="filter-dot" style="background: var(--accent-cyan);"></span>全部城市
@@ -296,7 +477,6 @@ canvas { display: block; }
   </button>
 </div>
 
-<!-- Tooltip -->
 <div id="tooltip">
   <div class="tooltip-card">
     <div class="tooltip-city" id="tip-city"></div>
@@ -319,7 +499,42 @@ canvas { display: block; }
   </div>
 </div>
 
-<!-- Legend -->
+<div id="dashboard">
+  <div class="dashboard-title">数据面板</div>
+  <div class="dashboard-section">
+    <div class="section-label">城市分类占比</div>
+    <div class="ring-chart">
+      <svg class="ring-svg" viewBox="0 0 36 36">
+        <circle class="ring-bg" cx="18" cy="18" r="14"/>
+        <circle class="ring-segment" id="ring-mega" cx="18" cy="18" r="14" stroke="var(--accent-magenta)"/>
+        <circle class="ring-segment" id="ring-large" cx="18" cy="18" r="14" stroke="var(--accent-gold)"/>
+        <circle class="ring-segment" id="ring-medium" cx="18" cy="18" r="14" stroke="var(--accent-green)"/>
+      </svg>
+      <div class="ring-legend">
+        <div class="ring-legend-item">
+          <div class="ring-legend-dot" style="background: var(--accent-magenta);"></div>
+          <span>超大</span>
+          <span class="ring-legend-value" id="ring-mega-val">0</span>
+        </div>
+        <div class="ring-legend-item">
+          <div class="ring-legend-dot" style="background: var(--accent-gold);"></div>
+          <span>大型</span>
+          <span class="ring-legend-value" id="ring-large-val">0</span>
+        </div>
+        <div class="ring-legend-item">
+          <div class="ring-legend-dot" style="background: var(--accent-green);"></div>
+          <span>中等</span>
+          <span class="ring-legend-value" id="ring-medium-val">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-section">
+    <div class="section-label">Top 10 城市</div>
+    <div class="top10-list" id="top10-list"></div>
+  </div>
+</div>
+
 <div id="legend">
   <div class="legend-title">图例说明</div>
   <div class="legend-item">
@@ -339,13 +554,17 @@ canvas { display: block; }
   </div>
 </div>
 
-<div id="bottom-info">拖拽旋转 · 滚轮缩放 · 悬停查看数据</div>
+<div id="time-control">
+  <div class="time-label" id="time-display">UTC 00:00</div>
+  <input type="range" class="time-slider" id="time-slider" min="0" max="24" step="0.1" value="12">
+  <button class="time-btn active" id="time-real">实时</button>
+  <button class="time-btn" id="time-manual">手动</button>
+</div>
+
+<div id="bottom-info">拖拽旋转 · 滚轮缩放 · 悬停查看数据 · 双击触发涟漪</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ═══════════════════════════════════════════
-// City Data
-// ═══════════════════════════════════════════
 const CITIES = [
   { name: '东京', nameEn: 'Tokyo', lat: 35.68, lng: 139.69, pop: 37.4, cat: 'mega' },
   { name: '上海', nameEn: 'Shanghai', lat: 31.23, lng: 121.47, pop: 28.5, cat: 'mega' },
@@ -393,9 +612,6 @@ const CAT_COLORS = {
 
 const CAT_LABELS = { mega: '超大城市', large: '大型城市', medium: '中等城市' };
 
-// ═══════════════════════════════════════════
-// Scene Setup
-// ═══════════════════════════════════════════
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
 camera.position.set(0, 1.2, 4.2);
@@ -407,9 +623,6 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
 document.body.appendChild(renderer.domElement);
 
-// ═══════════════════════════════════════════
-// Starfield
-// ═══════════════════════════════════════════
 function createStars() {
   const geo = new THREE.BufferGeometry();
   const count = 4000;
@@ -433,33 +646,97 @@ function createStars() {
 }
 scene.add(createStars());
 
-// ═══════════════════════════════════════════
-// Globe
-// ═══════════════════════════════════════════
 const GLOBE_RADIUS = 1.5;
 const globeGroup = new THREE.Group();
 scene.add(globeGroup);
 
-// Sphere wireframe base
-const sphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
-const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0x0a1628,
-  emissive: 0x050d1a,
+const textureLoader = new THREE.TextureLoader();
+let earthMesh, cloudsMesh, lightsMesh;
+let texturesLoaded = 0;
+const totalTextures = 4;
+
+function updateLoadProgress() {
+  texturesLoaded++;
+  const pct = (texturesLoaded / totalTextures) * 100;
+  document.getElementById('load-progress').style.width = pct + '%';
+}
+
+const earthDayTexture = textureLoader.load(
+  'https://unpkg.com/three-globe@2.24.13/example/img/earth-day.jpg',
+  updateLoadProgress
+);
+const earthBumpTexture = textureLoader.load(
+  'https://unpkg.com/three-globe@2.24.13/example/img/earth-topology.png',
+  updateLoadProgress
+);
+const cloudsTexture = textureLoader.load(
+  'https://unpkg.com/three-globe@2.24.13/example/img/earth-water.png',
+  updateLoadProgress
+);
+const nightLightsTexture = textureLoader.load(
+  'https://unpkg.com/three-globe@2.24.13/example/img/earth-night.jpg',
+  updateLoadProgress
+);
+
+const earthGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
+const earthMat = new THREE.MeshPhongMaterial({
+  map: earthDayTexture,
+  bumpMap: earthBumpTexture,
+  bumpScale: 0.02,
+  specular: new THREE.Color(0x333333),
+  shininess: 15,
+});
+earthMesh = new THREE.Mesh(earthGeo, earthMat);
+globeGroup.add(earthMesh);
+
+const cloudsGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.01, 64, 64);
+const cloudsMat = new THREE.MeshPhongMaterial({
+  map: cloudsTexture,
   transparent: true,
-  opacity: 0.92,
-  shininess: 30,
+  opacity: 0.35,
+  depthWrite: false,
 });
-const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-globeGroup.add(sphere);
+cloudsMesh = new THREE.Mesh(cloudsGeo, cloudsMat);
+globeGroup.add(cloudsMesh);
 
-// Wireframe overlay
-const wireGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.002, 36, 24);
-const wireMat = new THREE.MeshBasicMaterial({
-  color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.06
+const lightsGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.005, 64, 64);
+const lightsMat = new THREE.ShaderMaterial({
+  uniforms: {
+    nightTexture: { value: nightLightsTexture },
+    sunDirection: { value: new THREE.Vector3(1, 0, 0) },
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    varying vec3 vPosition;
+    void main() {
+      vUv = uv;
+      vNormal = normalize(normalMatrix * normal);
+      vPosition = (modelMatrix * vec4(position, 1.0)).xyz;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D nightTexture;
+    uniform vec3 sunDirection;
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    varying vec3 vPosition;
+    void main() {
+      float intensity = dot(vNormal, sunDirection);
+      float nightFactor = smoothstep(-0.1, 0.2, -intensity);
+      vec4 nightColor = texture2D(nightTexture, vUv);
+      vec3 color = nightColor.rgb * nightFactor * 1.5;
+      gl_FragColor = vec4(color, nightFactor * 0.9);
+    }
+  `,
+  transparent: true,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
 });
-globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
+lightsMesh = new THREE.Mesh(lightsGeo, lightsMat);
+globeGroup.add(lightsMesh);
 
-// Atmospheric glow ring
 const glowGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.12, 64, 64);
 const glowMat = new THREE.ShaderMaterial({
   vertexShader: `
@@ -484,49 +761,6 @@ const glowMat = new THREE.ShaderMaterial({
 });
 globeGroup.add(new THREE.Mesh(glowGeo, glowMat));
 
-// Latitude / longitude grid lines
-function createGridLines() {
-  const group = new THREE.Group();
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.05 });
-  // Latitudes
-  for (let lat = -60; lat <= 60; lat += 30) {
-    const phi = (90 - lat) * Math.PI / 180;
-    const pts = [];
-    for (let lng = 0; lng <= 360; lng += 3) {
-      const theta = lng * Math.PI / 180;
-      const r = GLOBE_RADIUS * 1.003;
-      pts.push(new THREE.Vector3(
-        r * Math.sin(phi) * Math.cos(theta),
-        r * Math.cos(phi),
-        r * Math.sin(phi) * Math.sin(theta)
-      ));
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    group.add(new THREE.Line(geo, lineMat));
-  }
-  // Longitudes
-  for (let lng = 0; lng < 360; lng += 30) {
-    const theta = lng * Math.PI / 180;
-    const pts = [];
-    for (let lat = -90; lat <= 90; lat += 3) {
-      const phi = (90 - lat) * Math.PI / 180;
-      const r = GLOBE_RADIUS * 1.003;
-      pts.push(new THREE.Vector3(
-        r * Math.sin(phi) * Math.cos(theta),
-        r * Math.cos(phi),
-        r * Math.sin(phi) * Math.sin(theta)
-      ));
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    group.add(new THREE.Line(geo, lineMat));
-  }
-  return group;
-}
-globeGroup.add(createGridLines());
-
-// ═══════════════════════════════════════════
-// Data Pillars (Bars)
-// ═══════════════════════════════════════════
 function latLngToVec3(lat, lng, radius) {
   const phi = (90 - lat) * Math.PI / 180;
   const theta = (lng + 180) * Math.PI / 180;
@@ -548,9 +782,7 @@ CITIES.forEach((city, idx) => {
   const basePos = latLngToVec3(city.lat, city.lng, GLOBE_RADIUS);
   const normal = basePos.clone().normalize();
 
-  // Pillar geometry
   const geo = new THREE.CylinderGeometry(0.012, 0.018, height, 8);
-  geo.translate(0, height / 2, 0);
 
   const mat = new THREE.MeshPhongMaterial({
     color: new THREE.Color(col.r, col.g, col.b),
@@ -563,22 +795,21 @@ CITIES.forEach((city, idx) => {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.copy(basePos);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+  mesh.scale.y = 0;
 
-  // Glow tip
   const tipGeo = new THREE.SphereGeometry(0.025, 12, 12);
   const tipMat = new THREE.MeshBasicMaterial({
     color: new THREE.Color(col.r, col.g, col.b),
     transparent: true, opacity: 0.9,
   });
   const tip = new THREE.Mesh(tipGeo, tipMat);
-  const tipPos = basePos.clone().add(normal.clone().multiplyScalar(height));
-  tip.position.copy(tipPos);
+  tip.position.copy(basePos);
+  tip.scale.setScalar(0);
 
-  // Point light at tip
   const pointLight = new THREE.PointLight(
     new THREE.Color(col.r, col.g, col.b), 0.15, 0.5
   );
-  pointLight.position.copy(tipPos);
+  pointLight.position.copy(basePos);
 
   mesh.userData = { city, idx, targetScale: 1, height };
   tip.userData = { city, idx };
@@ -587,16 +818,24 @@ CITIES.forEach((city, idx) => {
   pillarGroup.add(tip);
   pillarGroup.add(pointLight);
 
-  pillars.push({ mesh, tip, pointLight, city, height, normal: normal.clone(), basePos: basePos.clone() });
+  pillars.push({ 
+    mesh, tip, pointLight, city, height, normal: normal.clone(), basePos: basePos.clone(),
+    currentScale: 0, targetScale: 0, growing: false, growProgress: 0,
+    tipPulse: 0, swingOffset: 0
+  });
   pillarDataMap.set(mesh.id, city);
   pillarDataMap.set(tip.id, city);
 });
 globeGroup.add(pillarGroup);
 
-// ═══════════════════════════════════════════
-// Connecting arcs (major routes)
-// ═══════════════════════════════════════════
-function createArc(city1, city2, color) {
+const arcGroup = new THREE.Group();
+const arcParticles = [];
+const arcPairs = [
+  [0, 10], [0, 1], [1, 2], [3, 4], [10, 21], [5, 14],
+  [12, 22], [6, 10], [16, 35], [13, 29], [23, 11]
+];
+
+function createArcWithParticles(city1, city2, idx1, idx2) {
   const start = latLngToVec3(city1.lat, city1.lng, GLOBE_RADIUS);
   const end = latLngToVec3(city2.lat, city2.lng, GLOBE_RADIUS);
   const mid = start.clone().add(end).multiplyScalar(0.5);
@@ -606,39 +845,92 @@ function createArc(city1, city2, color) {
   const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
   const pts = curve.getPoints(50);
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const col1 = CAT_COLORS[city1.cat];
+  const col2 = CAT_COLORS[city2.cat];
   const mat = new THREE.LineBasicMaterial({
-    color, transparent: true, opacity: 0.12, linewidth: 1
+    color: col1.hex, transparent: true, opacity: 0.15, linewidth: 1
   });
-  return new THREE.Line(geo, mat);
+  const line = new THREE.Line(geo, mat);
+  
+  const particleCount = 15 + Math.floor(Math.random() * 11);
+  const particles = [];
+  const speed = 0.3 + (city1.pop + city2.pop) / 100;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const particleGeo = new THREE.SphereGeometry(0.008, 6, 6);
+    const t = i / particleCount;
+    const col = new THREE.Color().lerpColors(
+      new THREE.Color(col1.r, col1.g, col1.b),
+      new THREE.Color(col2.r, col2.g, col2.b),
+      t
+    );
+    const particleMat = new THREE.MeshBasicMaterial({
+      color: col,
+      transparent: true,
+      opacity: 0.8,
+    });
+    const particle = new THREE.Mesh(particleGeo, particleMat);
+    particle.userData = {
+      t: Math.random(),
+      speed: speed * (0.8 + Math.random() * 0.4),
+      curve: curve,
+      baseOpacity: 0.8
+    };
+    particles.push(particle);
+    arcGroup.add(particle);
+  }
+  
+  return { line, particles, curve, city1, city2, idx1, idx2 };
 }
 
-const arcPairs = [
-  [0, 10], [0, 1], [1, 2], [3, 4], [10, 21], [5, 14],
-  [12, 22], [6, 10], [16, 35], [13, 29], [23, 11]
-];
 arcPairs.forEach(([i, j]) => {
-  const c1 = CITIES[i], c2 = CITIES[j];
-  const col = CAT_COLORS[c1.pop > c2.pop ? c1.cat : c2.cat].hex;
-  globeGroup.add(createArc(c1, c2, col));
+  const arc = createArcWithParticles(CITIES[i], CITIES[j], i, j);
+  arcGroup.add(arc.line);
+  arcParticles.push(arc);
 });
+globeGroup.add(arcGroup);
 
-// ═══════════════════════════════════════════
-// Lighting
-// ═══════════════════════════════════════════
 const ambientLight = new THREE.AmbientLight(0x1a2a4a, 0.6);
 scene.add(ambientLight);
 
-const dirLight = new THREE.DirectionalLight(0x6699cc, 0.8);
-dirLight.position.set(5, 3, 5);
-scene.add(dirLight);
+const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+sunLight.position.set(5, 3, 5);
+scene.add(sunLight);
 
 const dirLight2 = new THREE.DirectionalLight(0x334466, 0.3);
 dirLight2.position.set(-5, -2, -3);
 scene.add(dirLight2);
 
-// ═══════════════════════════════════════════
-// Interaction — Mouse / Drag / Raycaster
-// ═══════════════════════════════════════════
+let simulatedTime = 12;
+let realTimeMode = true;
+
+function updateSunPosition() {
+  const hour = simulatedTime;
+  const angle = (hour - 12) * Math.PI / 12;
+  const sunX = Math.cos(angle) * 5;
+  const sunZ = Math.sin(angle) * 5;
+  sunLight.position.set(sunX, 2, sunZ);
+  
+  const sunDir = new THREE.Vector3(sunX, 2, sunZ).normalize();
+  if (lightsMesh && lightsMesh.material.uniforms) {
+    lightsMesh.material.uniforms.sunDirection.value = sunDir;
+  }
+  
+  const h = Math.floor(hour);
+  const m = Math.floor((hour - h) * 60);
+  document.getElementById('time-display').textContent = 
+    `UTC ${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+}
+
+function getCityNightFactor(city) {
+  const hour = simulatedTime;
+  const lng = city.lng;
+  const cityHour = (hour + lng / 15 + 24) % 24;
+  if (cityHour >= 6 && cityHour <= 18) return 0;
+  const nightHours = cityHour < 6 ? 6 - cityHour : cityHour - 18;
+  return Math.min(1, nightHours / 6);
+}
+
 const mouse = new THREE.Vector2(-999, -999);
 const raycaster = new THREE.Raycaster();
 raycaster.params.Line = { threshold: 0.05 };
@@ -647,6 +939,7 @@ let isDragging = false, prevMouse = { x: 0, y: 0 };
 let rotVelX = 0, rotVelY = 0.002;
 let autoRotate = true;
 let hoveredCity = null;
+let lastClickTime = 0;
 
 renderer.domElement.addEventListener('pointerdown', e => {
   isDragging = true;
@@ -666,7 +959,6 @@ window.addEventListener('pointermove', e => {
     autoRotate = false;
   }
 
-  // Tooltip positioning
   const tooltip = document.getElementById('tooltip');
   tooltip.style.left = e.clientX + 'px';
   tooltip.style.top = e.clientY + 'px';
@@ -676,36 +968,281 @@ renderer.domElement.addEventListener('wheel', e => {
   camera.position.z = Math.max(2.5, Math.min(8, camera.position.z + e.deltaY * 0.003));
 }, { passive: true });
 
-renderer.domElement.addEventListener('click', () => {
+renderer.domElement.addEventListener('dblclick', e => {
+  e.preventDefault();
+  
+  const rect = renderer.domElement.getBoundingClientRect();
+  const clickMouse = new THREE.Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    -((e.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  
+  raycaster.setFromCamera(clickMouse, camera);
+  const intersects = raycaster.intersectObject(earthMesh);
+  
+  if (intersects.length > 0) {
+    const point = intersects[0].point;
+    createRipple(point);
+    createRippleParticles(point);
+    shakeNearbyPillars(point);
+  }
+});
+
+renderer.domElement.addEventListener('click', e => {
+  const now = Date.now();
+  lastClickTime = now;
+  
   if (!isDragging) autoRotate = !autoRotate;
 });
 
-// ═══════════════════════════════════════════
-// Filters
-// ═══════════════════════════════════════════
+const ripples = [];
+const rippleParticles = [];
+
+function createRipple(point) {
+  const rippleGeo = new THREE.RingGeometry(0.01, 0.02, 64);
+  const rippleMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(0x00f0ff) },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      void main() {
+        float alpha = 1.0 - uTime;
+        gl_FragColor = vec4(uColor, alpha * 0.8);
+      }
+    `,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  
+  const ripple = new THREE.Mesh(rippleGeo, rippleMat);
+  ripple.position.copy(point);
+  ripple.lookAt(new THREE.Vector3(0, 0, 0));
+  ripple.userData = { startTime: performance.now(), duration: 1500 };
+  
+  globeGroup.add(ripple);
+  ripples.push(ripple);
+}
+
+function createRippleParticles(point) {
+  const count = 50 + Math.floor(Math.random() * 31);
+  const normal = point.clone().normalize();
+  
+  for (let i = 0; i < count; i++) {
+    const particleGeo = new THREE.SphereGeometry(0.005 + Math.random() * 0.005, 4, 4);
+    const particleMat = new THREE.MeshBasicMaterial({
+      color: 0x00f0ff,
+      transparent: true,
+      opacity: 1,
+    });
+    const particle = new THREE.Mesh(particleGeo, particleMat);
+    particle.position.copy(point);
+    
+    const tangent = new THREE.Vector3(
+      Math.random() - 0.5,
+      Math.random() - 0.5,
+      Math.random() - 0.5
+    ).cross(normal).normalize();
+    
+    const velocity = tangent.multiplyScalar(0.02 + Math.random() * 0.03);
+    velocity.add(normal.clone().multiplyScalar(0.01 + Math.random() * 0.02));
+    
+    particle.userData = {
+      velocity: velocity,
+      startTime: performance.now(),
+      duration: 1500,
+    };
+    
+    scene.add(particle);
+    rippleParticles.push(particle);
+  }
+}
+
+function shakeNearbyPillars(point) {
+  pillars.forEach(p => {
+    const dist = p.basePos.distanceTo(point);
+    if (dist < 0.8) {
+      p.swingOffset = 1 - dist / 0.8;
+    }
+  });
+}
+
 let activeFilter = 'all';
+let pillarGrowQueue = [];
+let isGrowing = false;
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     activeFilter = btn.dataset.filter;
-    updateFilterVisibility();
+    startPillarAnimation();
+    updateDashboard();
   });
 });
 
-function updateFilterVisibility() {
+function startPillarAnimation() {
+  const sortedPillars = [...pillars].sort((a, b) => b.city.pop - a.city.pop);
+  
+  pillars.forEach(p => {
+    p.targetScale = 0;
+    p.growing = false;
+  });
+  
+  pillarGrowQueue = sortedPillars.filter(p => 
+    activeFilter === 'all' || p.city.cat === activeFilter
+  );
+  
+  setTimeout(() => {
+    triggerNextPillar();
+  }, 100);
+}
+
+function triggerNextPillar() {
+  if (pillarGrowQueue.length === 0) {
+    isGrowing = false;
+    return;
+  }
+  
+  isGrowing = true;
+  const p = pillarGrowQueue.shift();
+  p.targetScale = 1;
+  p.growing = true;
+  p.growProgress = 0;
+  
+  setTimeout(triggerNextPillar, 80);
+}
+
+function easeOutElastic(t) {
+  const c4 = (2 * Math.PI) / 3;
+  return t === 0 ? 0 : t === 1 ? 1 : 
+    Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * c4) + 1;
+}
+
+function updatePillarAnimations(deltaTime) {
   pillars.forEach(p => {
     const visible = activeFilter === 'all' || p.city.cat === activeFilter;
-    p.mesh.visible = visible;
-    p.tip.visible = visible;
-    p.pointLight.visible = visible;
+    
+    if (p.growing && p.growProgress < 1) {
+      p.growProgress += deltaTime * 2;
+      if (p.growProgress >= 1) {
+        p.growProgress = 1;
+        p.growing = false;
+      }
+      const eased = easeOutElastic(p.growProgress);
+      p.currentScale = eased;
+      
+      if (p.growProgress >= 1) {
+        p.tipPulse = 1;
+      }
+    } else if (!visible && p.currentScale > 0) {
+      p.currentScale -= deltaTime * 3;
+      if (p.currentScale < 0) p.currentScale = 0;
+    }
+    
+    const currentHeight = p.height * p.currentScale;
+    p.mesh.scale.y = p.currentScale;
+    
+    const midPoint = p.basePos.clone().add(p.normal.clone().multiplyScalar(currentHeight / 2));
+    p.mesh.position.copy(midPoint);
+    
+    const tipPos = p.basePos.clone().add(p.normal.clone().multiplyScalar(currentHeight));
+    p.tip.position.copy(tipPos);
+    p.pointLight.position.copy(tipPos);
+    
+    if (p.tipPulse > 0) {
+      p.tipPulse -= deltaTime * 2;
+      const pulseScale = 1 + Math.sin(p.tipPulse * Math.PI) * 0.5;
+      p.tip.scale.setScalar(pulseScale);
+    } else if (visible && p.currentScale > 0) {
+      p.tip.scale.setScalar(1);
+    } else {
+      p.tip.scale.setScalar(0);
+    }
+    
+    if (p.swingOffset > 0) {
+      p.swingOffset -= deltaTime * 2;
+      const swing = Math.sin(performance.now() * 0.02) * p.swingOffset * 0.1;
+      p.mesh.rotation.z = swing;
+    }
+    
+    const nightFactor = getCityNightFactor(p.city);
+    const nightBoost = 1 + nightFactor * 0.5;
+    p.pointLight.intensity = 0.15 * nightBoost * p.currentScale;
+    p.mesh.material.emissive.setRGB(
+      CAT_COLORS[p.city.cat].r * 0.4 * nightBoost,
+      CAT_COLORS[p.city.cat].g * 0.4 * nightBoost,
+      CAT_COLORS[p.city.cat].b * 0.4 * nightBoost
+    );
   });
 }
 
-// ═══════════════════════════════════════════
-// Stats
-// ═══════════════════════════════════════════
+function updateArcParticles(deltaTime) {
+  arcParticles.forEach(arc => {
+    const isRelated = hoveredCity && (arc.city1 === hoveredCity || arc.city2 === hoveredCity);
+    arc.line.material.opacity = isRelated ? 0.4 : (hoveredCity ? 0.05 : 0.15);
+    
+    arc.particles.forEach(particle => {
+      particle.userData.t += deltaTime * particle.userData.speed;
+      if (particle.userData.t > 1) particle.userData.t -= 1;
+      
+      const pos = particle.userData.curve.getPoint(particle.userData.t);
+      particle.position.copy(pos);
+      
+      particle.material.opacity = isRelated ? 1 : (hoveredCity ? 0.2 : particle.userData.baseOpacity);
+    });
+  });
+}
+
+function updateRipples(deltaTime) {
+  const now = performance.now();
+  
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const ripple = ripples[i];
+    const elapsed = now - ripple.userData.startTime;
+    const progress = elapsed / ripple.userData.duration;
+    
+    if (progress >= 1) {
+      globeGroup.remove(ripple);
+      ripple.geometry.dispose();
+      ripple.material.dispose();
+      ripples.splice(i, 1);
+    } else {
+      const scale = 1 + progress * 0.5;
+      ripple.scale.setScalar(scale);
+      ripple.material.uniforms.uTime.value = progress;
+    }
+  }
+  
+  for (let i = rippleParticles.length - 1; i >= 0; i--) {
+    const particle = rippleParticles[i];
+    const elapsed = now - particle.userData.startTime;
+    const progress = elapsed / particle.userData.duration;
+    
+    if (progress >= 1) {
+      scene.remove(particle);
+      particle.geometry.dispose();
+      particle.material.dispose();
+      rippleParticles.splice(i, 1);
+    } else {
+      particle.position.add(particle.userData.velocity);
+      particle.userData.velocity.multiplyScalar(0.98);
+      particle.material.opacity = 1 - progress;
+    }
+  }
+}
+
 function updateStats() {
   const filtered = activeFilter === 'all' ? CITIES : CITIES.filter(c => c.cat === activeFilter);
   const totalPop = filtered.reduce((s, c) => s + c.pop, 0);
@@ -734,9 +1271,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', updateStats);
 });
 
-// ═══════════════════════════════════════════
-// Tooltip
-// ═══════════════════════════════════════════
 const tooltip = document.getElementById('tooltip');
 
 function showTooltip(city) {
@@ -757,16 +1291,162 @@ function hideTooltip() {
   tooltip.classList.remove('visible');
 }
 
-// ═══════════════════════════════════════════
-// Animation
-// ═══════════════════════════════════════════
+function updateDashboard() {
+  const filtered = activeFilter === 'all' ? CITIES : CITIES.filter(c => c.cat === activeFilter);
+  const mega = filtered.filter(c => c.cat === 'mega').length;
+  const large = filtered.filter(c => c.cat === 'large').length;
+  const medium = filtered.filter(c => c.cat === 'medium').length;
+  const total = filtered.length || 1;
+  
+  const circumference = 2 * Math.PI * 14;
+  const megaPct = mega / total;
+  const largePct = large / total;
+  const mediumPct = medium / total;
+  
+  const ringMega = document.getElementById('ring-mega');
+  const ringLarge = document.getElementById('ring-large');
+  const ringMedium = document.getElementById('ring-medium');
+  
+  ringMega.style.strokeDasharray = `${megaPct * circumference} ${circumference}`;
+  ringMega.style.strokeDashoffset = '0';
+  
+  ringLarge.style.strokeDasharray = `${largePct * circumference} ${circumference}`;
+  ringLarge.style.strokeDashoffset = `-${megaPct * circumference}`;
+  
+  ringMedium.style.strokeDasharray = `${mediumPct * circumference} ${circumference}`;
+  ringMedium.style.strokeDashoffset = `-${(megaPct + largePct) * circumference}`;
+  
+  document.getElementById('ring-mega-val').textContent = mega;
+  document.getElementById('ring-large-val').textContent = large;
+  document.getElementById('ring-medium-val').textContent = medium;
+  
+  const top10 = [...filtered].sort((a, b) => b.pop - a.pop).slice(0, 10);
+  const maxTopPop = top10[0]?.pop || 1;
+  const listEl = document.getElementById('top10-list');
+  listEl.innerHTML = '';
+  
+  top10.forEach((city, idx) => {
+    const item = document.createElement('div');
+    item.className = 'top10-item';
+    item.innerHTML = `
+      <span class="top10-rank">${idx + 1}</span>
+      <div class="top10-bar-container">
+        <div class="top10-bar" style="width: ${(city.pop / maxTopPop * 100)}%; background: ${CAT_COLORS[city.cat].hex};"></div>
+      </div>
+      <span class="top10-name">${city.name}</span>
+    `;
+    item.addEventListener('click', () => focusOnCity(city));
+    listEl.appendChild(item);
+  });
+}
+updateDashboard();
+
+function focusOnCity(city) {
+  const cityLocalPos = latLngToVec3(city.lat, city.lng, GLOBE_RADIUS);
+  
+  const currentRotY = globeGroup.rotation.y;
+  const currentRotX = globeGroup.rotation.x;
+  
+  const targetRotY = -Math.atan2(cityLocalPos.x, cityLocalPos.z);
+  const targetRotX = Math.asin(cityLocalPos.y / cityLocalPos.length()) * 0.5;
+  
+  let deltaY = targetRotY - (currentRotY % (Math.PI * 2));
+  if (deltaY > Math.PI) deltaY -= Math.PI * 2;
+  if (deltaY < -Math.PI) deltaY += Math.PI * 2;
+  
+  let progress = 0;
+  const duration = 1500;
+  const startTime = performance.now();
+  const startY = currentRotY;
+  const startX = currentRotX;
+  
+  function animateRotation() {
+    const elapsed = performance.now() - startTime;
+    progress = Math.min(1, elapsed / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    
+    globeGroup.rotation.y = startY + deltaY * eased;
+    globeGroup.rotation.x = startX + (targetRotX - startX) * eased;
+    
+    if (progress < 1) {
+      requestAnimationFrame(animateRotation);
+    } else {
+      highlightCity(city);
+    }
+  }
+  animateRotation();
+}
+
+function highlightCity(city) {
+  const p = pillars.find(p => p.city === city);
+  if (p) {
+    let flash = 0;
+    const flashInterval = setInterval(() => {
+      flash++;
+      const intensity = Math.sin(flash * 0.5) * 0.5 + 0.5;
+      p.mesh.material.emissive.setRGB(
+        CAT_COLORS[city.cat].r * intensity,
+        CAT_COLORS[city.cat].g * intensity,
+        CAT_COLORS[city.cat].b * intensity
+      );
+      p.tip.scale.setScalar(p.currentScale * (1 + intensity * 0.5));
+      
+      if (flash > 20) {
+        clearInterval(flashInterval);
+      }
+    }, 50);
+  }
+}
+
+const timeSlider = document.getElementById('time-slider');
+const timeRealBtn = document.getElementById('time-real');
+const timeManualBtn = document.getElementById('time-manual');
+
+timeSlider.addEventListener('input', e => {
+  if (!realTimeMode) {
+    simulatedTime = parseFloat(e.target.value);
+    updateSunPosition();
+  }
+});
+
+timeRealBtn.addEventListener('click', () => {
+  realTimeMode = true;
+  timeRealBtn.classList.add('active');
+  timeManualBtn.classList.remove('active');
+});
+
+timeManualBtn.addEventListener('click', () => {
+  realTimeMode = false;
+  timeManualBtn.classList.add('active');
+  timeRealBtn.classList.remove('active');
+  timeSlider.value = simulatedTime;
+});
+
+function updateRealTime() {
+  if (realTimeMode) {
+    const now = new Date();
+    simulatedTime = now.getUTCHours() + now.getUTCMinutes() / 60;
+    timeSlider.value = simulatedTime;
+    updateSunPosition();
+  }
+}
+
 let time = 0;
+let lastFrameTime = performance.now();
 
 function animate() {
   requestAnimationFrame(animate);
+  
+  const now = performance.now();
+  const deltaTime = (now - lastFrameTime) / 1000;
+  lastFrameTime = now;
+  
   time += 0.01;
 
-  // Rotation
+  if (cloudsMesh) {
+    cloudsMesh.rotation.y += 0.0002;
+  }
+
   if (autoRotate) {
     globeGroup.rotation.y += 0.0015;
   } else {
@@ -777,18 +1457,15 @@ function animate() {
     rotVelX *= 0.92;
   }
 
-  // Pillar pulsing
-  pillars.forEach((p, i) => {
-    if (!p.mesh.visible) return;
-    const pulse = 1 + Math.sin(time * 2 + i * 0.5) * 0.04;
-    p.tip.scale.setScalar(pulse);
-    p.pointLight.intensity = 0.12 + Math.sin(time * 3 + i) * 0.05;
-  });
+  updatePillarAnimations(deltaTime);
+  updateArcParticles(deltaTime);
+  updateRipples(deltaTime);
+  updateRealTime();
 
-  // Raycasting
   raycaster.setFromCamera(mouse, camera);
-  const meshes = pillars.filter(p => p.mesh.visible).map(p => p.mesh);
-  const tips = pillars.filter(p => p.tip.visible).map(p => p.tip);
+  const visiblePillars = pillars.filter(p => p.currentScale > 0.1);
+  const meshes = visiblePillars.map(p => p.mesh);
+  const tips = visiblePillars.map(p => p.tip);
   const intersects = raycaster.intersectObjects([...meshes, ...tips]);
 
   if (intersects.length > 0) {
@@ -798,7 +1475,6 @@ function animate() {
       hoveredCity = city;
       showTooltip(city);
       document.body.style.cursor = 'pointer';
-      // Highlight pillar
       pillars.forEach(p => {
         if (p.city === city) {
           p.mesh.material.emissive.setRGB(
@@ -807,13 +1483,12 @@ function animate() {
             CAT_COLORS[city.cat].b * 0.8
           );
           p.mesh.material.opacity = 1;
-          p.tip.scale.setScalar(1.8);
+          p.tip.scale.setScalar(p.currentScale * 1.8);
         }
       });
     }
   } else {
     if (hoveredCity) {
-      // Reset highlights
       pillars.forEach(p => {
         const c = CAT_COLORS[p.city.cat];
         p.mesh.material.emissive.setRGB(c.r * 0.4, c.g * 0.4, c.b * 0.4);
@@ -829,22 +1504,18 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-// ═══════════════════════════════════════════
-// Resize
-// ═══════════════════════════════════════════
 window.addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
 
-// ═══════════════════════════════════════════
-// Init
-// ═══════════════════════════════════════════
 setTimeout(() => {
   document.getElementById('loader').classList.add('hide');
-}, 1800);
+  startPillarAnimation();
+}, 2500);
 
+updateSunPosition();
 animate();
 </script>
 </body>
