@@ -23,6 +23,242 @@
   --font-body: 'Noto Sans SC', system-ui, sans-serif;
 }
 
+/* ─── Data Dashboard ─── */
+#dashboard {
+  position: fixed; right: 2rem; top: 6rem; z-index: 100;
+  width: 280px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.dashboard-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.chart-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+}
+
+.donut-chart {
+  transform: rotate(-90deg);
+}
+
+.donut-ring {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.donut-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.donut-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.donut-text {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.legend-small {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.legend-small-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  color: var(--text-dim);
+}
+
+.legend-small-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ranking-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.4rem;
+  background: rgba(0, 240, 255, 0.03);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.ranking-item:hover {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: var(--accent-cyan);
+  transform: translateX(4px);
+}
+
+.ranking-item.highlighted {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--accent-cyan);
+  animation: pulse-border 1s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4); }
+  50% { box-shadow: 0 0 15px 2px rgba(0, 240, 255, 0.2); }
+}
+
+.ranking-number {
+  width: 24px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.ranking-bar-container {
+  flex: 1;
+  margin: 0 0.8rem;
+}
+
+.ranking-bar-bg {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ranking-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.ranking-city {
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+
+.ranking-pop {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  min-width: 45px;
+  text-align: right;
+}
+
+/* ─── Time Slider ─── */
+#time-control {
+  position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%);
+  z-index: 100;
+  width: 400px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+}
+
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.time-label {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.time-value {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--accent-cyan);
+}
+
+.time-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.time-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* ─── Scrollbar Styling ─── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
 html, body {
   width: 100%; height: 100%;
   overflow: hidden;
@@ -339,7 +575,57 @@ canvas { display: block; }
   </div>
 </div>
 
-<div id="bottom-info">拖拽旋转 · 滚轮缩放 · 悬停查看数据</div>
+<!-- Data Dashboard -->
+<div id="dashboard">
+  <div class="dashboard-title">城市数据分析</div>
+  
+  <div class="chart-container">
+    <svg class="donut-chart" width="120" height="120" viewBox="0 0 120 120">
+      <circle class="donut-ring" cx="60" cy="60" r="50" 
+        stroke="rgba(255,255,255,0.1)" stroke-dasharray="314 314"/>
+      <circle id="donut-mega" class="donut-ring" cx="60" cy="60" r="50" 
+        stroke="#ff2d78" stroke-dasharray="0 314" transform="rotate(0, 60, 60)"/>
+      <circle id="donut-large" class="donut-ring" cx="60" cy="60" r="50" 
+        stroke="#ffd700" stroke-dasharray="0 314" transform="rotate(0, 60, 60)"/>
+      <circle id="donut-medium" class="donut-ring" cx="60" cy="60" r="50" 
+        stroke="#39ff14" stroke-dasharray="0 314" transform="rotate(0, 60, 60)"/>
+    </svg>
+    <div class="donut-label">
+      <div class="donut-value" id="donut-total">0</div>
+      <div class="donut-text">城市</div>
+    </div>
+  </div>
+
+  <div class="legend-small">
+    <div class="legend-small-item">
+      <div class="legend-small-dot" style="background: var(--accent-magenta);"></div>
+      <span>超大型</span>
+    </div>
+    <div class="legend-small-item">
+      <div class="legend-small-dot" style="background: var(--accent-gold);"></div>
+      <span>大型</span>
+    </div>
+    <div class="legend-small-item">
+      <div class="legend-small-dot" style="background: var(--accent-green);"></div>
+      <span>中型</span>
+    </div>
+  </div>
+
+  <div class="dashboard-title" style="margin-top: 0;">TOP 10 城市</div>
+  <div class="ranking-list" id="ranking-list">
+  </div>
+</div>
+
+<!-- Time Control -->
+<div id="time-control">
+  <div class="time-display">
+    <span class="time-label">UTC 时间</span>
+    <span class="time-value" id="time-display">12:00</span>
+  </div>
+  <input type="range" class="time-slider" id="time-slider" min="0" max="24" step="0.1" value="12">
+</div>
+
+<div id="bottom-info">拖拽旋转 · 滚轮缩放 · 悬停查看数据 · 双击触发涟漪</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -434,30 +720,207 @@ function createStars() {
 scene.add(createStars());
 
 // ═══════════════════════════════════════════
-// Globe
+// Globe with NASA Blue Marble Texture
 // ═══════════════════════════════════════════
 const GLOBE_RADIUS = 1.5;
 const globeGroup = new THREE.Group();
 scene.add(globeGroup);
 
-// Sphere wireframe base
-const sphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
-const sphereMat = new THREE.MeshPhongMaterial({
-  color: 0x0a1628,
-  emissive: 0x050d1a,
-  transparent: true,
-  opacity: 0.92,
-  shininess: 30,
-});
-const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-globeGroup.add(sphere);
+// Create procedural Earth texture (NASA Blue Marble style)
+function createEarthTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 2048;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+  
+  // Ocean base
+  const oceanGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  oceanGradient.addColorStop(0, '#0a1628');
+  oceanGradient.addColorStop(0.3, '#0d2137');
+  oceanGradient.addColorStop(0.5, '#0a1f35');
+  oceanGradient.addColorStop(0.7, '#0d2137');
+  oceanGradient.addColorStop(1, '#0a1628');
+  ctx.fillStyle = oceanGradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw continents (simplified)
+  ctx.fillStyle = '#1a4a2a';
+  
+  // North America
+  ctx.beginPath();
+  ctx.ellipse(400, 250, 180, 120, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // South America
+  ctx.beginPath();
+  ctx.ellipse(520, 600, 80, 150, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // Europe + Africa
+  ctx.beginPath();
+  ctx.ellipse(1050, 300, 100, 80, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(1080, 480, 90, 130, 0.1, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // Asia
+  ctx.beginPath();
+  ctx.ellipse(1350, 230, 200, 100, 0.1, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // India
+  ctx.beginPath();
+  ctx.ellipse(1300, 350, 50, 80, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // Australia
+  ctx.beginPath();
+  ctx.ellipse(1650, 650, 100, 70, 0, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // Add some noise for texture
+  for (let i = 0; i < 50000; i++) {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height;
+    const brightness = Math.random() * 30;
+    ctx.fillStyle = `rgba(${brightness + 10}, ${brightness + 30}, ${brightness + 20}, 0.1)`;
+    ctx.fillRect(x, y, 2, 2);
+  }
+  
+  return new THREE.CanvasTexture(canvas);
+}
 
-// Wireframe overlay
-const wireGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.002, 36, 24);
-const wireMat = new THREE.MeshBasicMaterial({
-  color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.06
+// Create city lights texture for night side
+function createCityLightsTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 2048;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+  
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Major city clusters
+  const cities = [
+    { x: 380, y: 240, size: 40 }, // NY
+    { x: 340, y: 260, size: 30 }, // LA
+    { x: 1050, y: 280, size: 50 }, // Europe
+    { x: 1380, y: 220, size: 60 }, // East Asia
+    { x: 1280, y: 320, size: 40 }, // India
+    { x: 1100, y: 450, size: 20 }, // Africa
+    { x: 1650, y: 640, size: 25 }, // Australia
+    { x: 520, y: 550, size: 20 }, // South America
+  ];
+  
+  cities.forEach(city => {
+    for (let i = 0; i < 200; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = Math.random() * city.size;
+      const x = city.x + Math.cos(angle) * dist;
+      const y = city.y + Math.sin(angle) * dist;
+      const brightness = 150 + Math.random() * 105;
+      ctx.fillStyle = `rgba(${brightness}, ${brightness * 0.8}, ${brightness * 0.5}, ${Math.random() * 0.8})`;
+      ctx.fillRect(x, y, 1 + Math.random(), 1 + Math.random());
+    }
+  });
+  
+  return new THREE.CanvasTexture(canvas);
+}
+
+// Create cloud texture
+function createCloudTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw cloud patterns
+  for (let i = 0; i < 200; i++) {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height;
+    const radius = 20 + Math.random() * 60;
+    
+    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 0.4)');
+    gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.2)');
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  return new THREE.CanvasTexture(canvas);
+}
+
+const earthTexture = createEarthTexture();
+const cityLightsTexture = createCityLightsTexture();
+const cloudTexture = createCloudTexture();
+
+// Main Earth sphere with day/night shader
+const earthGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
+const earthMat = new THREE.ShaderMaterial({
+  uniforms: {
+    dayTexture: { value: earthTexture },
+    nightTexture: { value: cityLightsTexture },
+    lightDirection: { value: new THREE.Vector3(1, 0.5, 1).normalize() },
+    nightIntensity: { value: 1.0 }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    varying vec3 vWorldNormal;
+    
+    void main() {
+      vUv = uv;
+      vNormal = normalize(normalMatrix * normal);
+      vWorldNormal = normalize((modelMatrix * vec4(normal, 0.0)).xyz);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D dayTexture;
+    uniform sampler2D nightTexture;
+    uniform vec3 lightDirection;
+    uniform float nightIntensity;
+    
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    varying vec3 vWorldNormal;
+    
+    void main() {
+      vec4 dayColor = texture2D(dayTexture, vUv);
+      vec4 nightColor = texture2D(nightTexture, vUv);
+      
+      float intensity = dot(vWorldNormal, lightDirection);
+      float transition = smoothstep(-0.2, 0.2, intensity);
+      
+      vec3 finalColor = mix(nightColor.rgb * nightIntensity, dayColor.rgb, transition);
+      
+      gl_FragColor = vec4(finalColor, 1.0);
+    }
+  `
 });
-globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
+
+const earth = new THREE.Mesh(earthGeo, earthMat);
+globeGroup.add(earth);
+
+// Cloud sphere
+const cloudGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.01, 64, 64);
+const cloudMat = new THREE.MeshPhongMaterial({
+  map: cloudTexture,
+  transparent: true,
+  opacity: 0.4,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending
+});
+const clouds = new THREE.Mesh(cloudGeo, cloudMat);
+globeGroup.add(clouds);
 
 // Atmospheric glow ring
 const glowGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.12, 64, 64);
@@ -484,46 +947,6 @@ const glowMat = new THREE.ShaderMaterial({
 });
 globeGroup.add(new THREE.Mesh(glowGeo, glowMat));
 
-// Latitude / longitude grid lines
-function createGridLines() {
-  const group = new THREE.Group();
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.05 });
-  // Latitudes
-  for (let lat = -60; lat <= 60; lat += 30) {
-    const phi = (90 - lat) * Math.PI / 180;
-    const pts = [];
-    for (let lng = 0; lng <= 360; lng += 3) {
-      const theta = lng * Math.PI / 180;
-      const r = GLOBE_RADIUS * 1.003;
-      pts.push(new THREE.Vector3(
-        r * Math.sin(phi) * Math.cos(theta),
-        r * Math.cos(phi),
-        r * Math.sin(phi) * Math.sin(theta)
-      ));
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    group.add(new THREE.Line(geo, lineMat));
-  }
-  // Longitudes
-  for (let lng = 0; lng < 360; lng += 30) {
-    const theta = lng * Math.PI / 180;
-    const pts = [];
-    for (let lat = -90; lat <= 90; lat += 3) {
-      const phi = (90 - lat) * Math.PI / 180;
-      const r = GLOBE_RADIUS * 1.003;
-      pts.push(new THREE.Vector3(
-        r * Math.sin(phi) * Math.cos(theta),
-        r * Math.cos(phi),
-        r * Math.sin(phi) * Math.sin(theta)
-      ));
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    group.add(new THREE.Line(geo, lineMat));
-  }
-  return group;
-}
-globeGroup.add(createGridLines());
-
 // ═══════════════════════════════════════════
 // Data Pillars (Bars)
 // ═══════════════════════════════════════════
@@ -542,7 +965,20 @@ const pillarGroup = new THREE.Group();
 const pillars = [];
 const pillarDataMap = new Map();
 
-CITIES.forEach((city, idx) => {
+// Animation state
+let pillarAnimationPhase = 'idle'; // 'growing', 'idle', 'retracting'
+let pillarAnimationTime = 0;
+let pillarGrowthStartTime = 0;
+
+// Elastic easing function
+function elasticOut(t) {
+  const c4 = (2 * Math.PI) / 3;
+  return t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * c4) + 1;
+}
+
+// Create pillars (initially at scale 0) - keep sorted array for reference
+const SORTED_CITIES = [...CITIES].sort((a, b) => b.pop - a.pop);
+SORTED_CITIES.forEach((city, idx) => {
   const col = CAT_COLORS[city.cat];
   const height = (city.pop / maxPop) * 1.2 + 0.05;
   const basePos = latLngToVec3(city.lat, city.lng, GLOBE_RADIUS);
@@ -563,6 +999,7 @@ CITIES.forEach((city, idx) => {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.copy(basePos);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+  mesh.scale.y = 0; // Start with 0 scale
 
   // Glow tip
   const tipGeo = new THREE.SphereGeometry(0.025, 12, 12);
@@ -571,31 +1008,49 @@ CITIES.forEach((city, idx) => {
     transparent: true, opacity: 0.9,
   });
   const tip = new THREE.Mesh(tipGeo, tipMat);
-  const tipPos = basePos.clone().add(normal.clone().multiplyScalar(height));
-  tip.position.copy(tipPos);
+  tip.position.copy(basePos); // Start at base
+  tip.scale.setScalar(0); // Start with 0 scale
 
   // Point light at tip
   const pointLight = new THREE.PointLight(
-    new THREE.Color(col.r, col.g, col.b), 0.15, 0.5
+    new THREE.Color(col.r, col.g, col.b), 0, 0.5
   );
-  pointLight.position.copy(tipPos);
+  pointLight.position.copy(basePos);
 
-  mesh.userData = { city, idx, targetScale: 1, height };
+  mesh.userData = { city, idx, targetScale: 1, height, growthDelay: idx * 80, currentScale: 0, tipPulsePhase: 0 };
   tip.userData = { city, idx };
   
   pillarGroup.add(mesh);
   pillarGroup.add(tip);
   pillarGroup.add(pointLight);
 
-  pillars.push({ mesh, tip, pointLight, city, height, normal: normal.clone(), basePos: basePos.clone() });
+  pillars.push({ mesh, tip, pointLight, city, height, normal: normal.clone(), basePos: basePos.clone(), idx });
   pillarDataMap.set(mesh.id, city);
   pillarDataMap.set(tip.id, city);
 });
 globeGroup.add(pillarGroup);
 
+// Start pillar growth animation
+function startPillarGrowth() {
+  pillarAnimationPhase = 'growing';
+  pillarGrowthStartTime = Date.now();
+}
+
+// Retract pillars
+function retractPillars(callback) {
+  pillarAnimationPhase = 'retracting';
+  pillarGrowthStartTime = Date.now();
+  if (callback) {
+    setTimeout(callback, 800);
+  }
+}
+
 // ═══════════════════════════════════════════
-// Connecting arcs (major routes)
+// Connecting arcs with flowing particles
 // ═══════════════════════════════════════════
+const arcs = [];
+const arcParticles = [];
+
 function createArc(city1, city2, color) {
   const start = latLngToVec3(city1.lat, city1.lng, GLOBE_RADIUS);
   const end = latLngToVec3(city2.lat, city2.lng, GLOBE_RADIUS);
@@ -609,32 +1064,247 @@ function createArc(city1, city2, color) {
   const mat = new THREE.LineBasicMaterial({
     color, transparent: true, opacity: 0.12, linewidth: 1
   });
-  return new THREE.Line(geo, mat);
+  const line = new THREE.Line(geo, mat);
+  
+  return { line, curve, city1, city2, color };
+}
+
+// Create particle system for an arc
+function createArcParticles(arcData) {
+  const particleCount = 15 + Math.floor(Math.random() * 11); // 15-25 particles
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+  const sizes = new Float32Array(particleCount);
+  const offsets = new Float32Array(particleCount);
+  
+  const color1 = new THREE.Color(CAT_COLORS[arcData.city1.cat].hex);
+  const color2 = new THREE.Color(CAT_COLORS[arcData.city2.cat].hex);
+  
+  for (let i = 0; i < particleCount; i++) {
+    offsets[i] = Math.random(); // Random offset for each particle
+    sizes[i] = 0.015 + Math.random() * 0.01;
+  }
+  
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+  geo.setAttribute('offset', new THREE.BufferAttribute(offsets, 1));
+  
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 }
+    },
+    vertexShader: `
+      attribute float offset;
+      attribute float size;
+      attribute vec3 color;
+      varying vec3 vColor;
+      uniform float time;
+      
+      void main() {
+        vColor = color;
+        float t = mod(time * 0.3 + offset, 1.0);
+        gl_PointSize = size * (1.0 - abs(t - 0.5) * 2.0) * 300.0;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      void main() {
+        float dist = length(gl_PointCoord - vec2(0.5));
+        if (dist > 0.5) discard;
+        float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
+        gl_FragColor = vec4(vColor, alpha * 0.8);
+      }
+    `,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  
+  const particles = new THREE.Points(geo, mat);
+  particles.userData = { offsets, curve: arcData.curve, color1, color2, particleCount, speed: (arcData.city1.pop + arcData.city2.pop) / 50 };
+  
+  return { particles, arcData };
 }
 
 const arcPairs = [
   [0, 10], [0, 1], [1, 2], [3, 4], [10, 21], [5, 14],
   [12, 22], [6, 10], [16, 35], [13, 29], [23, 11]
 ];
+
 arcPairs.forEach(([i, j]) => {
-  const c1 = CITIES[i], c2 = CITIES[j];
+  const c1 = SORTED_CITIES[i], c2 = SORTED_CITIES[j];
   const col = CAT_COLORS[c1.pop > c2.pop ? c1.cat : c2.cat].hex;
-  globeGroup.add(createArc(c1, c2, col));
+  const arcData = createArc(c1, c2, col);
+  arcs.push(arcData);
+  globeGroup.add(arcData.line);
+  
+  const particleSystem = createArcParticles(arcData);
+  arcParticles.push(particleSystem);
+  globeGroup.add(particleSystem.particles);
 });
 
 // ═══════════════════════════════════════════
-// Lighting
+// Lighting with Day/Night Cycle
 // ═══════════════════════════════════════════
-const ambientLight = new THREE.AmbientLight(0x1a2a4a, 0.6);
+let currentTime = 12; // 0-24 hours
+let sunDirection = new THREE.Vector3(1, 0.5, 1).normalize();
+
+const ambientLight = new THREE.AmbientLight(0x1a2a4a, 0.3);
 scene.add(ambientLight);
 
-const dirLight = new THREE.DirectionalLight(0x6699cc, 0.8);
-dirLight.position.set(5, 3, 5);
-scene.add(dirLight);
+const sunLight = new THREE.DirectionalLight(0xffffee, 1.2);
+sunLight.position.set(5, 3, 5);
+scene.add(sunLight);
 
-const dirLight2 = new THREE.DirectionalLight(0x334466, 0.3);
-dirLight2.position.set(-5, -2, -3);
-scene.add(dirLight2);
+const nightLight = new THREE.DirectionalLight(0x334466, 0.2);
+nightLight.position.set(-5, -2, -3);
+scene.add(nightLight);
+
+// Update sun position based on time
+function updateSunPosition(time) {
+  const angle = ((time - 6) / 24) * Math.PI * 2;
+  sunDirection.x = Math.cos(angle);
+  sunDirection.y = Math.sin(angle) * 0.5;
+  sunDirection.z = Math.sin(angle);
+  sunDirection.normalize();
+  
+  sunLight.position.copy(sunDirection.clone().multiplyScalar(10));
+  sunLight.intensity = Math.max(0, sunDirection.y) * 1.5 + 0.3;
+  
+  // Update shader light direction
+  earthMat.uniforms.lightDirection.value = sunDirection;
+}
+
+// ═══════════════════════════════════════════
+// Double-click Ripple Effect
+// ═══════════════════════════════════════════
+const rippleGroup = new THREE.Group();
+globeGroup.add(rippleGroup);
+
+const explosionParticles = [];
+let rippleEffects = [];
+
+function createRipple(position, normal) {
+  // Create expanding ring
+  const ringGeo = new THREE.RingGeometry(0.01, 0.02, 64);
+  const ringMat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 },
+      color: { value: new THREE.Color(0x00f0ff) }
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      void main() {
+        vNormal = normal;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float time;
+      uniform vec3 color;
+      void main() {
+        float alpha = 1.0 - smoothstep(0.0, 1.5, time);
+        gl_FragColor = vec4(color, alpha * 0.6);
+      }
+    `,
+    transparent: true,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.copy(position);
+  ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+  
+  rippleGroup.add(ring);
+  rippleEffects.push({ ring, startTime: Date.now(), normal, position: position.clone() });
+  
+  // Create explosion particles
+  const particleCount = 50 + Math.floor(Math.random() * 31);
+  const positions = new Float32Array(particleCount * 3);
+  const velocities = [];
+  const colors = new Float32Array(particleCount * 3);
+  
+  for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.random() * Math.PI * 0.5;
+    const speed = 0.01 + Math.random() * 0.02;
+    
+    const vel = new THREE.Vector3(
+      Math.sin(phi) * Math.cos(theta),
+      Math.sin(phi) * Math.sin(theta),
+      Math.cos(phi)
+    ).applyQuaternion(ring.quaternion).multiplyScalar(speed);
+    
+    velocities.push(vel);
+    positions[i * 3] = position.x;
+    positions[i * 3 + 1] = position.y;
+    positions[i * 3 + 2] = position.z;
+    
+    colors[i * 3] = 0;
+    colors[i * 3 + 1] = 0.94 + Math.random() * 0.06;
+    colors[i * 3 + 2] = 1;
+  }
+  
+  const particleGeo = new THREE.BufferGeometry();
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  
+  const particleMat = new THREE.PointsMaterial({
+    size: 0.03,
+    vertexColors: true,
+    transparent: true,
+    opacity: 1,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  
+  const particles = new THREE.Points(particleGeo, particleMat);
+  rippleGroup.add(particles);
+  
+  explosionParticles.push({
+    particles,
+    velocities,
+    startTime: Date.now(),
+    positions: particleGeo.attributes.position.array
+  });
+}
+
+// Handle double-click
+let lastClickTime = 0;
+renderer.domElement.addEventListener('dblclick', (e) => {
+  const now = Date.now();
+  if (now - lastClickTime < 300) return;
+  lastClickTime = now;
+  
+  const dblClickMouse = new THREE.Vector2();
+  dblClickMouse.x = (e.clientX / innerWidth) * 2 - 1;
+  dblClickMouse.y = -(e.clientY / innerHeight) * 2 + 1;
+  
+  const dblRaycaster = new THREE.Raycaster();
+  dblRaycaster.setFromCamera(dblClickMouse, camera);
+  const intersects = dblRaycaster.intersectObject(earth);
+  
+  if (intersects.length > 0) {
+    const point = intersects[0].point;
+    const normal = point.clone().normalize();
+    createRipple(point, normal);
+    
+    // Make pillars sway
+    pillars.forEach(p => {
+      const dist = p.basePos.distanceTo(point);
+      if (dist < 1.5) {
+        p.mesh.userData.swayPhase = Math.random() * Math.PI * 2;
+        p.mesh.userData.swayIntensity = (1.5 - dist) / 1.5;
+        p.mesh.userData.swayStartTime = Date.now();
+      }
+    });
+  }
+});
 
 // ═══════════════════════════════════════════
 // Interaction — Mouse / Drag / Raycaster
@@ -647,10 +1317,12 @@ let isDragging = false, prevMouse = { x: 0, y: 0 };
 let rotVelX = 0, rotVelY = 0.002;
 let autoRotate = true;
 let hoveredCity = null;
+let isFocusing = false; // Flag to track focus animation
 
 renderer.domElement.addEventListener('pointerdown', e => {
   isDragging = true;
   prevMouse = { x: e.clientX, y: e.clientY };
+  isFocusing = false; // Interrupt focus animation on user interaction
 });
 window.addEventListener('pointerup', () => { isDragging = false; });
 window.addEventListener('pointermove', e => {
@@ -686,11 +1358,20 @@ renderer.domElement.addEventListener('click', () => {
 let activeFilter = 'all';
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevent click from propagating to globe
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     activeFilter = btn.dataset.filter;
-    updateFilterVisibility();
+    
+    // Retract and regrow pillars
+    retractPillars(() => {
+      updateFilterVisibility();
+      startPillarGrowth();
+    });
+    
+    // Update dashboard
+    updateDashboard();
   });
 });
 
@@ -704,10 +1385,185 @@ function updateFilterVisibility() {
 }
 
 // ═══════════════════════════════════════════
+// Dashboard
+// ═══════════════════════════════════════════
+function updateDashboard() {
+  const filtered = activeFilter === 'all' ? SORTED_CITIES : SORTED_CITIES.filter(c => c.cat === activeFilter);
+  
+  // Calculate category counts
+  const counts = { mega: 0, large: 0, medium: 0 };
+  filtered.forEach(c => counts[c.cat]++);
+  
+  const total = filtered.length;
+  const circumference = 2 * Math.PI * 50;
+  
+  // Update donut chart
+  let offset = 0;
+  ['mega', 'large', 'medium'].forEach(cat => {
+    const percent = counts[cat] / total;
+    const dash = percent * circumference;
+    const ring = document.getElementById(`donut-${cat}`);
+    
+    ring.style.strokeDasharray = `${dash} ${circumference}`;
+    ring.style.transform = `rotate(${offset * 360}deg, 60, 60)`;
+    offset += percent;
+  });
+  
+  document.getElementById('donut-total').textContent = total;
+  
+  // Update ranking
+  const rankingList = document.getElementById('ranking-list');
+  rankingList.innerHTML = '';
+  
+  const sorted = [...filtered].sort((a, b) => b.pop - a.pop).slice(0, 10);
+  const maxPopFiltered = sorted[0]?.pop || 1;
+  
+  sorted.forEach((city, idx) => {
+    const item = document.createElement('div');
+    item.className = 'ranking-item';
+    item.dataset.city = city.nameEn;
+    
+    const color = CAT_COLORS[city.cat].hex;
+    
+    item.innerHTML = `
+      <div class="ranking-number">${idx + 1}</div>
+      <div class="ranking-bar-container">
+        <div class="ranking-bar-bg">
+          <div class="ranking-bar" style="width: ${(city.pop / maxPopFiltered) * 100}%; background: ${color};"></div>
+        </div>
+      </div>
+      <div class="ranking-city">${city.name}</div>
+      <div class="ranking-pop">${city.pop}M</div>
+    `;
+    
+    item.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent click from propagating to globe
+      focusOnCity(city);
+    });
+    
+    rankingList.appendChild(item);
+  });
+}
+
+function focusOnCity(city) {
+  // Highlight in ranking
+  document.querySelectorAll('.ranking-item').forEach(item => {
+    item.classList.remove('highlighted');
+    if (item.dataset.city === city.nameEn) {
+      item.classList.add('highlighted');
+    }
+  });
+  
+  // Disable auto-rotate and set focusing flag
+  autoRotate = false;
+  isFocusing = true;
+  rotVelX = 0;
+  rotVelY = 0;
+  
+  // Calculate target rotation to face the city
+  const targetRotation = {
+    x: -city.lat * Math.PI / 180,
+    y: (city.lng + 180) * Math.PI / 180
+  };
+  
+  // Get current rotation and normalize angles
+  let startY = globeGroup.rotation.y;
+  let targetY = targetRotation.y;
+  
+  // Normalize angles to [-π, π]
+  while (startY > Math.PI) startY -= Math.PI * 2;
+  while (startY < -Math.PI) startY += Math.PI * 2;
+  while (targetY > Math.PI) targetY -= Math.PI * 2;
+  while (targetY < -Math.PI) targetY += Math.PI * 2;
+  
+  // Take shortest path
+  let diffY = targetY - startY;
+  if (diffY > Math.PI) diffY -= Math.PI * 2;
+  if (diffY < -Math.PI) diffY += Math.PI * 2;
+  
+  const startRotation = { 
+    x: globeGroup.rotation.x, 
+    y: startY
+  };
+  const adjustedTarget = {
+    x: targetRotation.x,
+    y: startY + diffY
+  };
+  
+  const duration = 2000;
+  const startTime = Date.now();
+  
+  function animateRotation() {
+    // Only continue if still focusing
+    if (!isFocusing) return;
+    
+    const elapsed = Date.now() - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    
+    globeGroup.rotation.x = startRotation.x + (adjustedTarget.x - startRotation.x) * eased;
+    globeGroup.rotation.y = startRotation.y + (adjustedTarget.y - startRotation.y) * eased;
+    
+    if (progress < 1) {
+      requestAnimationFrame(animateRotation);
+    } else {
+      isFocusing = false;
+    }
+  }
+  
+  animateRotation();
+  
+  // Make city pillar pulse
+  const pillar = pillars.find(p => p.city.name === city.name);
+  if (pillar) {
+    pillar.mesh.userData.highlightPulse = true;
+    setTimeout(() => {
+      pillar.mesh.userData.highlightPulse = false;
+    }, 3000);
+  }
+}
+
+// ═══════════════════════════════════════════
+// Time Control
+// ═══════════════════════════════════════════
+const timeSlider = document.getElementById('time-slider');
+const timeDisplay = document.getElementById('time-display');
+
+timeSlider.addEventListener('input', (e) => {
+  e.stopPropagation();
+  currentTime = parseFloat(e.target.value);
+  updateTimeDisplay();
+  updateSunPosition(currentTime);
+});
+
+timeSlider.addEventListener('click', (e) => {
+  e.stopPropagation(); // Prevent toggling auto-rotate when clicking slider
+});
+
+function updateTimeDisplay() {
+  const hours = Math.floor(currentTime);
+  const minutes = Math.floor((currentTime % 1) * 60);
+  timeDisplay.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+}
+
+// Prevent UI interactions from toggling globe auto-rotate
+document.getElementById('dashboard').addEventListener('click', (e) => {
+  e.stopPropagation();
+});
+
+document.getElementById('time-control').addEventListener('click', (e) => {
+  e.stopPropagation();
+});
+
+document.getElementById('filters').addEventListener('click', (e) => {
+  e.stopPropagation();
+});
+
+// ═══════════════════════════════════════════
 // Stats
 // ═══════════════════════════════════════════
 function updateStats() {
-  const filtered = activeFilter === 'all' ? CITIES : CITIES.filter(c => c.cat === activeFilter);
+  const filtered = activeFilter === 'all' ? SORTED_CITIES : SORTED_CITIES.filter(c => c.cat === activeFilter);
   const totalPop = filtered.reduce((s, c) => s + c.pop, 0);
   const maxP = Math.max(...filtered.map(c => c.pop));
   animateCounter('stat-cities', filtered.length);
@@ -761,46 +1617,204 @@ function hideTooltip() {
 // Animation
 // ═══════════════════════════════════════════
 let time = 0;
+let animationTime = 0;
 
 function animate() {
   requestAnimationFrame(animate);
   time += 0.01;
+  animationTime += 0.016;
 
-  // Rotation
-  if (autoRotate) {
-    globeGroup.rotation.y += 0.0015;
-  } else {
-    globeGroup.rotation.y += rotVelY;
-    globeGroup.rotation.x += rotVelX;
-    globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
-    rotVelY *= 0.92;
-    rotVelX *= 0.92;
+  // Rotation (skip if focusing)
+  if (!isFocusing) {
+    if (autoRotate) {
+      globeGroup.rotation.y += 0.0015;
+    } else {
+      globeGroup.rotation.y += rotVelY;
+      globeGroup.rotation.x += rotVelX;
+      globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
+      rotVelY *= 0.92;
+      rotVelX *= 0.92;
+    }
   }
 
-  // Pillar pulsing
+  // Rotate clouds independently
+  clouds.rotation.y += 0.0005;
+
+  // Pillar animations
+  const elapsed = Date.now() - pillarGrowthStartTime;
   pillars.forEach((p, i) => {
     if (!p.mesh.visible) return;
-    const pulse = 1 + Math.sin(time * 2 + i * 0.5) * 0.04;
-    p.tip.scale.setScalar(pulse);
-    p.pointLight.intensity = 0.12 + Math.sin(time * 3 + i) * 0.05;
+    
+    const userData = p.mesh.userData;
+    const delay = userData.growthDelay;
+    const localElapsed = Math.max(0, elapsed - delay);
+    const animDuration = 800;
+    const currentScale = p.mesh.scale.y;
+    
+    // Calculate sway offset first (affects tip position)
+    let swayOffset = new THREE.Vector3();
+    let swayRotation = 0;
+    if (userData.swayStartTime) {
+      const swayElapsed = Date.now() - userData.swayStartTime;
+      const swayProgress = Math.min(swayElapsed / 1500, 1);
+      swayRotation = Math.sin(swayElapsed * 0.01 + userData.swayPhase) * userData.swayIntensity * (1 - swayProgress) * 0.05;
+      
+      p.mesh.rotation.y = swayRotation;
+      
+      if (swayProgress >= 1) {
+        userData.swayStartTime = null;
+      }
+    }
+    
+    if (pillarAnimationPhase === 'growing' && localElapsed < animDuration) {
+      const progress = Math.min(localElapsed / animDuration, 1);
+      const eased = elasticOut(progress);
+      
+      p.mesh.scale.y = eased;
+      userData.currentScale = eased;
+      
+      const tipPos = p.basePos.clone().add(p.normal.clone().multiplyScalar(p.height * eased));
+      p.tip.position.copy(tipPos);
+      p.tip.scale.setScalar(eased);
+      p.pointLight.position.copy(tipPos);
+      p.pointLight.intensity = 0.15 * eased;
+      
+      if (progress >= 1) {
+        userData.tipPulsePhase = 1;
+      }
+    } else if (pillarAnimationPhase === 'retracting') {
+      const progress = Math.min(localElapsed / 400, 1);
+      const eased = 1 - progress;
+      
+      p.mesh.scale.y = eased;
+      const tipPos = p.basePos.clone().add(p.normal.clone().multiplyScalar(p.height * eased));
+      p.tip.position.copy(tipPos);
+      p.tip.scale.setScalar(eased);
+      p.pointLight.position.copy(tipPos);
+      p.pointLight.intensity = 0.15 * eased;
+    } else {
+      // Ensure tip is always at correct position in idle state, accounting for sway
+      const tipBasePos = p.basePos.clone().add(p.normal.clone().multiplyScalar(p.height * currentScale));
+      p.tip.position.copy(tipBasePos);
+      p.pointLight.position.copy(tipBasePos);
+    }
+    
+    // Tip pulsing after growth (preserves correct position)
+    if (userData.tipPulsePhase > 0) {
+      userData.tipPulsePhase += 0.05;
+      const pulseScale = 1 + Math.sin(userData.tipPulsePhase) * 0.3 * Math.max(0, 1 - userData.tipPulsePhase / 20);
+      const finalTipScale = pulseScale * Math.max(currentScale, 0.01);
+      p.tip.scale.setScalar(finalTipScale);
+    }
+    
+    // Highlight pulse
+    if (userData.highlightPulse) {
+      const highlightPulse = 1 + Math.sin(time * 5) * 0.2;
+      p.mesh.scale.x = p.mesh.scale.z = highlightPulse;
+      const finalTipScale = highlightPulse * 1.5 * Math.max(currentScale, 0.01);
+      p.tip.scale.setScalar(finalTipScale);
+    } else if (userData.tipPulsePhase <= 0) {
+      p.mesh.scale.x = p.mesh.scale.z = 1;
+      // Only reset tip scale if not pulsing
+      if (pillarAnimationPhase === 'idle') {
+        p.tip.scale.setScalar(Math.max(currentScale, 0.01));
+      }
+    }
   });
-
+  
+  // Update arc particles
+  arcParticles.forEach(({ particles, arcData }) => {
+    const userData = particles.userData;
+    const positions = particles.geometry.attributes.position.array;
+    const colors = particles.geometry.attributes.color.array;
+    
+    for (let i = 0; i < userData.particleCount; i++) {
+      const t = mod(time * userData.speed * 0.01 + userData.offsets[i], 1);
+      const point = userData.curve.getPoint(t);
+      
+      positions[i * 3] = point.x;
+      positions[i * 3 + 1] = point.y;
+      positions[i * 3 + 2] = point.z;
+      
+      const color = new THREE.Color().lerpColors(userData.color1, userData.color2, t);
+      colors[i * 3] = color.r;
+      colors[i * 3 + 1] = color.g;
+      colors[i * 3 + 2] = color.b;
+    }
+    
+    particles.geometry.attributes.position.needsUpdate = true;
+    particles.geometry.attributes.color.needsUpdate = true;
+    particles.material.uniforms.time.value = time;
+  });
+  
+  // Highlight related arcs on hover
+  arcs.forEach(arc => {
+    if (hoveredCity && (arc.city1.name === hoveredCity.name || arc.city2.name === hoveredCity.name)) {
+      arc.line.material.opacity = 0.6;
+    } else {
+      arc.line.material.opacity = 0.12;
+    }
+  });
+  
+  // Update ripple effects
+  rippleEffects = rippleEffects.filter(effect => {
+    const elapsed = (Date.now() - effect.startTime) / 1000;
+    if (elapsed > 1.5) {
+      rippleGroup.remove(effect.ring);
+      effect.ring.geometry.dispose();
+      effect.ring.material.dispose();
+      return false;
+    }
+    
+    const scale = 1 + elapsed * 2;
+    effect.ring.scale.setScalar(scale);
+    effect.ring.material.uniforms.time.value = elapsed;
+    return true;
+  });
+  
+  // Update explosion particles
+  for (let i = explosionParticles.length - 1; i >= 0; i--) {
+    const particleSystem = explosionParticles[i];
+    const elapsed = (Date.now() - particleSystem.startTime) / 1000;
+    
+    if (elapsed > 1.5) {
+      rippleGroup.remove(particleSystem.particles);
+      particleSystem.particles.geometry.dispose();
+      particleSystem.particles.material.dispose();
+      explosionParticles.splice(i, 1);
+      continue;
+    }
+    
+    const positions = particleSystem.positions;
+    for (let j = 0; j < particleSystem.velocities.length; j++) {
+      positions[j * 3] += particleSystem.velocities[j].x;
+      positions[j * 3 + 1] += particleSystem.velocities[j].y;
+      positions[j * 3 + 2] += particleSystem.velocities[j].z;
+    }
+    particleSystem.particles.geometry.attributes.position.needsUpdate = true;
+    particleSystem.particles.material.opacity = 1 - elapsed / 1.5;
+  }
+  
+  // Check if pillar animation complete
+  if (pillarAnimationPhase === 'growing' && elapsed > CITIES.length * 80 + 800) {
+    pillarAnimationPhase = 'idle';
+  }
+  
   // Raycasting
   raycaster.setFromCamera(mouse, camera);
   const meshes = pillars.filter(p => p.mesh.visible).map(p => p.mesh);
   const tips = pillars.filter(p => p.tip.visible).map(p => p.tip);
-  const intersects = raycaster.intersectObjects([...meshes, ...tips]);
-
+  const intersects = raycaster.intersectObjects([...meshes, ...tips, earth]);
+  
   if (intersects.length > 0) {
     const obj = intersects[0].object;
     const city = pillarDataMap.get(obj.id);
-    if (city && city !== hoveredCity) {
+    if (city && (!hoveredCity || hoveredCity.name !== city.name)) {
       hoveredCity = city;
       showTooltip(city);
       document.body.style.cursor = 'pointer';
-      // Highlight pillar
       pillars.forEach(p => {
-        if (p.city === city) {
+        if (p.city.name === city.name) {
           p.mesh.material.emissive.setRGB(
             CAT_COLORS[city.cat].r * 0.8,
             CAT_COLORS[city.cat].g * 0.8,
@@ -813,7 +1827,6 @@ function animate() {
     }
   } else {
     if (hoveredCity) {
-      // Reset highlights
       pillars.forEach(p => {
         const c = CAT_COLORS[p.city.cat];
         p.mesh.material.emissive.setRGB(c.r * 0.4, c.g * 0.4, c.b * 0.4);
@@ -824,9 +1837,13 @@ function animate() {
       document.body.style.cursor = 'grab';
     }
   }
-
+  
   camera.lookAt(0, 0, 0);
   renderer.render(scene, camera);
+}
+
+function mod(n, m) {
+  return ((n % m) + m) % m;
 }
 
 // ═══════════════════════════════════════════
@@ -839,10 +1856,28 @@ window.addEventListener('resize', () => {
 });
 
 // ═══════════════════════════════════════════
+// Real-time clock for day/night cycle
+// ═══════════════════════════════════════════
+function updateRealtimeClock() {
+  const now = new Date();
+  currentTime = now.getUTCHours() + now.getUTCMinutes() / 60;
+  timeSlider.value = currentTime;
+  updateTimeDisplay();
+  updateSunPosition(currentTime);
+}
+
+// ═══════════════════════════════════════════
 // Init
 // ═══════════════════════════════════════════
 setTimeout(() => {
   document.getElementById('loader').classList.add('hide');
+  startPillarGrowth();
+  updateDashboard();
+  updateStats();
+  updateRealtimeClock();
+  
+  // Update clock every minute
+  setInterval(updateRealtimeClock, 60000);
 }, 1800);
 
 animate();
